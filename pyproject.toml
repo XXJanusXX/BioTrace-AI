@@ -31,7 +31,7 @@ science = [
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["biotrace*"]
+include = ["biotrace*", "scripts*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

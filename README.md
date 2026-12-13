@@ -41,6 +41,7 @@ See docs/development.md for environment setup and quality checks.
 - docs/product-roadmap.md
 - research/methodology/README.md
 - docs/research-integrity.md
+- research/datasets/egfr-chembl37-assay944276.md
 
 The digital workspace remains the primary product contribution. Molecular bioactivity prediction is its demonstrator, not the whole product proposition.
 

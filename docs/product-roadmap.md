@@ -15,59 +15,45 @@ The application is the primary deliverable. Molecular prediction is the demonstr
 - Honest status reporting: distinguish implemented, tested, and planned functionality.
 - Local-first MVP: avoid infrastructure complexity until real usage requires it.
 
-## MVP scope
+## P0 — Functional local demonstrator
 
-### P0 — Required for a credible poster demonstration
-
-1. Clear landing page and guided workspace.
-2. Dataset upload and schema/column inspection.
-3. Input validation with actionable error messages.
-4. One demonstrator workflow for molecular bioactivity prediction.
-5. Reproducible execution configuration and run identifier.
-6. Provenance manifest recording input file hash, source metadata, configuration, software version, timestamp, and output hashes.
-7. Results view with explicit scientific caveats.
-8. Exportable results and Evidence Passport/report.
-9. Automated tests for the core workflow and provenance record.
-
-### P1 — Include only if P0 is stable
-
-- Public ChEMBL adapter with request limits, source attribution, and caching.
-- Assay-context inspection and explicit conflict flags.
-- Ensemble-based uncertainty and calibration evaluation.
-- Applicability-domain warnings.
-- Saved workspaces and local run history.
-
-### P2 — Post-conference extensions
-
-- Additional model families such as graph neural networks.
-- Second biological target for portability assessment.
-- Multi-user accounts and hosted collaboration.
-- Remote job orchestration and scalable database.
-- Natural-language/agentic workflow configuration.
-- Prospective laboratory validation integrations.
-
-## Proposed milestones
-
-| Milestone | Exit criteria |
+| Capability | Status |
 |---|---|
-| M0 — Product contract | User personas, user journey, requirements, scope and status policy documented |
-| M1 — Data workflow | Upload, schema inspection, validation, reproducible input record |
-| M2 — Scientific demonstrator | End-to-end baseline prediction workflow with documented dataset and evaluation split |
-| M3 — Provenance/reporting | Run manifest, hashes, run configuration and exportable Evidence Passport |
-| M4 — Evaluation | Technical tests, rerun test, usability/accessibility protocol and available results |
-| M5 — Conference package | Reproducible demo, poster figures, abstract and limitations statement |
+| Streamlit landing/workspace entry | Implemented |
+| CSV upload and column selection | Implemented |
+| Dataset inspection and binary-label validation | Implemented |
+| Missing values and exact duplicate-SMILES checks | Implemented |
+| RDKit descriptor generation | Implemented; requires optional science dependencies |
+| Scaffold-grouped Random Forest baseline | Implemented; requires optional science dependencies |
+| Evaluation report export | Implemented |
+| Input/output hashes and sealed JSON Evidence Passport | Implemented |
+| Automated ingestion and provenance tests | Implemented; CI verification pending |
+
+P0 limitations: no curated EGFR dataset is bundled; assay endpoint comparability remains a human curation requirement; a single scaffold split is exploratory; uncertainty and applicability assessment are not implemented.
+
+## P1 — Research differentiation and stronger evaluation
+
+- Public ChEMBL adapter with request limits, source attribution, caching and licence review.
+- Assay-context inspection and explicit conflict flags.
+- Evidence-provenance reconciliation method, benchmarked against simple aggregation baselines.
+- Repeated scaffold splits and/or temporal validation after dataset curation.
+- Calibration and applicability-domain evaluation.
+- Saved workspaces and local run history.
+- Improved Evidence Passport with source-level metadata and reproducibility verification.
+
+## P2 — Post-conference extensions
+
+- Additional model families and a second biological target.
+- Multi-user workspaces and hosted collaboration.
+- Remote job orchestration and scalable persistence.
+- Natural-language workflow configuration.
+- Prospective laboratory validation integrations.
 
 ## Acceptance criteria
 
-A milestone is complete only when:
-- its functionality is implemented;
-- automated tests cover critical paths;
-- failure cases are handled and documented;
-- the user-facing workflow is usable without manual source edits;
-- outputs carry appropriate provenance and scientific caveats;
-- evidence of execution is retained.
+A milestone is complete only when functionality is implemented, automated tests cover critical paths, failure cases are handled, the user-facing workflow works without manual source edits, outputs carry provenance and scientific caveats, and execution evidence is retained.
 
-## Out of scope for the initial MVP
+## Out of scope
 
 - Claims of clinical decision support.
 - Claims of wet-lab or prospective validation without experiments.

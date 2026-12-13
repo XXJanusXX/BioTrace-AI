@@ -1,4 +1,5 @@
 """Scaffold-grouped baseline evaluation for binary molecular bioactivity labels."""
+
 from __future__ import annotations
 
 from typing import Any
@@ -13,13 +14,9 @@ def evaluate_binary_baseline(
 ) -> dict[str, Any]:
     """Fit a random-forest baseline using scaffold groups held out from training."""
     if not (len(descriptors) == len(scaffolds) == len(labels)):
-        raise ValueError(
-            "Descriptors, scaffold groups, and labels must have equal lengths."
-        )
+        raise ValueError("Descriptors, scaffold groups, and labels must have equal lengths.")
     if len(labels) < 20 or len(set(labels)) != 2:
-        raise ValueError(
-            "At least 20 observations and exactly two target classes are required."
-        )
+        raise ValueError("At least 20 observations and exactly two target classes are required.")
     try:
         from sklearn.ensemble import RandomForestClassifier
         from sklearn.metrics import (
@@ -68,18 +65,12 @@ def evaluate_binary_baseline(
         "metrics": {
             "accuracy": float(accuracy_score(y[test_idx], predictions)),
             "precision_macro": float(
-                precision_score(
-                    y[test_idx], predictions, average="macro", zero_division=0
-                )
+                precision_score(y[test_idx], predictions, average="macro", zero_division=0)
             ),
             "recall_macro": float(
-                recall_score(
-                    y[test_idx], predictions, average="macro", zero_division=0
-                )
+                recall_score(y[test_idx], predictions, average="macro", zero_division=0)
             ),
-            "f1_macro": float(
-                f1_score(y[test_idx], predictions, average="macro", zero_division=0)
-            ),
+            "f1_macro": float(f1_score(y[test_idx], predictions, average="macro", zero_division=0)),
         },
         "limitations": [
             "Retrospective dataset evaluation only; not prospective or wet-lab validation.",

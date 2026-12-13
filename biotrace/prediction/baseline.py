@@ -83,7 +83,10 @@ def evaluate_binary_baseline(
         },
         "limitations": [
             "Retrospective dataset evaluation only; not prospective or wet-lab validation.",
-            "A single scaffold split is an initial baseline, not a definitive performance estimate.",
+            (
+                "A single scaffold split is an initial baseline, not a definitive "
+                "performance estimate."
+            ),
             "No calibrated uncertainty or applicability-domain assessment is provided.",
             "Assay endpoint comparability and source quality require separate curation.",
         ],

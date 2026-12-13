@@ -45,7 +45,7 @@ def describe_smiles(smiles_values: list[str]) -> tuple[list[list[float]], list[s
                 float(Lipinski.NumHDonors(molecule)),
                 float(Lipinski.NumHAcceptors(molecule)),
                 float(rdMolDescriptors.CalcNumRotatableBonds(molecule)),
-                float(rdMolDescriptors.CalcRingCount(molecule)),
+                float(rdMolDescriptors.CalcNumRings(molecule)),
             ]
         )
         scaffold = MurckoScaffold.GetScaffoldForMol(molecule)

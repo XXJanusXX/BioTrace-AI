@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "biotrace-ai"
+version = "0.1.0"
+description = "A research framework for accessible, reproducible, evidence-aware AI-driven life-sciences discovery."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "License to be selected" }
+authors = [{ name = "BioTrace-AI Research Project" }]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8,<9",
+  "pytest-cov>=5,<7",
+  "ruff>=0.8,<1",
+  "mypy>=1.13,<2",
+]
+app = [
+  "streamlit>=1.40,<2",
+  "pandas>=2.2,<4",
+  "pydantic>=2.9,<3",
+]
+science = [
+  "scikit-learn>=1.5,<2",
+  "rdkit",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["biotrace*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = []
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+check_untyped_defs = true
+no_implicit_optional = true

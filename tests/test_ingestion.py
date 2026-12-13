@@ -35,3 +35,18 @@ def test_inspect_csv_flags_duplicate_smiles() -> None:
 def test_read_records_preserves_source_values() -> None:
     records = read_records(b"smiles,endpoint\nCCO,IC50\n")
     assert records[0]["endpoint"] == "IC50"
+
+
+def test_headers_are_trimmed_consistently() -> None:
+    content = b" smiles , activity \nCCO,active\nCCC,inactive\n"
+    report = inspect_csv(
+        content, smiles_column="smiles", target_column="activity", minimum_rows=2
+    )
+    assert report.columns == ("smiles", "activity")
+    assert read_records(content)[0]["smiles"] == "CCO"
+
+
+def test_duplicate_headers_after_trimming_are_rejected() -> None:
+    content = b"smiles, smiles ,activity\nCCO,CCC,active\n"
+    with pytest.raises(ValueError, match="duplicate column names"):
+        inspect_csv(content, smiles_column="smiles", target_column="activity")

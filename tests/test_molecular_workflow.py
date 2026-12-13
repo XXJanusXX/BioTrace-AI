@@ -14,3 +14,13 @@ def test_rdkit_dependency_or_descriptor_contract() -> None:
     assert len(descriptors) == 1
     assert len(descriptors[0]) == 7
     assert len(scaffolds) == 1
+
+
+def test_acyclic_molecules_share_one_scaffold_group() -> None:
+    try:
+        import rdkit  # noqa: F401
+    except ImportError:
+        pytest.skip("RDKit is an optional scientific dependency.")
+
+    _, scaffolds = describe_smiles(["CCO", "CCN", "CCC"])
+    assert scaffolds == ["ACYCLIC", "ACYCLIC", "ACYCLIC"]

@@ -1,0 +1,60 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.venv/
+venv/
+env/
+ENV/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Environment and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+credentials/
+
+# Local data and scientific artefacts
+data/raw/
+data/interim/
+data/processed/
+datasets/raw/
+datasets/downloads/
+experiments/runs/
+*.sqlite
+*.db
+*.parquet
+*.sdf
+*.mol
+*.pdb
+*.pdbqt
+*.pkl
+*.joblib
+*.pt
+*.pth
+*.onnx
+
+# Keep explicit manifests, schemas, and small documented examples under version control.
+!datasets/manifests/**
+!datasets/schemas/**
+!experiments/examples/**
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.swp

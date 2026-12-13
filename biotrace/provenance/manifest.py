@@ -4,9 +4,9 @@ This schema is an initial scaffold. It will be refined after the literature revi
 and experimental protocol have been assessed.
 """
 
-from datetime import datetime, timezone
-from hashlib import sha256
 import json
+from datetime import UTC, datetime
+from hashlib import sha256
 from typing import Any
 
 
@@ -36,7 +36,7 @@ def new_manifest(
     manifest: dict[str, Any] = {
         "schema_version": "0.1.0",
         "experiment_id": experiment_id,
-        "created_at_utc": datetime.now(timezone.utc).isoformat(),
+        "created_at_utc": datetime.now(UTC).isoformat(),
         "code_revision": code_revision,
         "dataset": {"id": dataset_id, "version": dataset_version},
         "model": {"id": model_id, "version": model_version},

@@ -145,9 +145,17 @@ if run_clicked:
         source_context_columns = [
             column
             for column in inspection.columns
-            if column.lower() in {
-                "source_id", "assay_id", "assay_type", "endpoint", "units",
-                "target_id", "organism", "publication_id", "document_id",
+            if column.lower()
+            in {
+                "source_id",
+                "assay_id",
+                "assay_type",
+                "endpoint",
+                "units",
+                "target_id",
+                "organism",
+                "publication_id",
+                "document_id",
             }
         ]
         package_versions = {

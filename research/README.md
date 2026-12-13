@@ -33,7 +33,7 @@ See [hypotheses](hypotheses/README.md). These are propositions for evaluation, n
 
 The SciSpace literature discovery, critical synthesis, and novelty/prior-art outputs are discovery inputs, not a verified final bibliography. DOI, author, venue, publication type, claim-to-source mapping, and relevance must be checked against publisher or registry records before a source is used as substantive evidence.
 
-Do not repeat the stated count of 150 identified publications as a verified corpus unless the complete record inventory is obtained and audited. The discovery report supplied in this project contains 51 numbered references and states that metadata verification is ongoing.
+The reported literature-corpus size and the number of references displayed in the supplied outputs have not yet been reconciled. Do not report a definitive corpus or bibliography count until the complete source inventory has been obtained, deduplicated, and audited.
 
 ## Evaluation ethics and reporting
 

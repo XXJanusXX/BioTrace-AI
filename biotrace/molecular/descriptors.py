@@ -16,7 +16,12 @@ DESCRIPTOR_NAMES = (
 
 
 def describe_smiles(smiles_values: list[str]) -> tuple[list[list[float]], list[str]]:
-    """Return descriptor rows and Bemis-Murcko scaffold groups."""
+    """Return descriptor rows and leakage-conscious Bemis-Murcko scaffold groups.
+
+    RDKit returns an empty Bemis-Murcko scaffold for acyclic molecules. All such
+    molecules are assigned to one shared group so they cannot be distributed
+    independently across training and test partitions.
+    """
     try:
         from rdkit import Chem
         from rdkit.Chem import Descriptors, Lipinski, rdMolDescriptors
@@ -45,9 +50,16 @@ def describe_smiles(smiles_values: list[str]) -> tuple[list[list[float]], list[s
         )
         scaffold = MurckoScaffold.GetScaffoldForMol(molecule)
         scaffold_smiles = Chem.MolToSmiles(scaffold, canonical=True)
-        scaffolds.append(scaffold_smiles or f"acyclic:{Chem.MolToSmiles(molecule)}")
+        scaffolds.append(scaffold_smiles or "ACYCLIC")
     return descriptor_rows, scaffolds
 
 
 def descriptor_metadata() -> dict[str, Any]:
-    return {"engine": "RDKit", "descriptor_names": list(DESCRIPTOR_NAMES)}
+    return {
+        "engine": "RDKit",
+        "descriptor_names": list(DESCRIPTOR_NAMES),
+        "scaffold_grouping_policy": (
+            "Bemis-Murcko scaffolds; all molecules with an empty scaffold "
+            "share the ACYCLIC group."
+        ),
+    }

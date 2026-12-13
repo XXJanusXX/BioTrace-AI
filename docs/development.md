@@ -8,33 +8,26 @@
 
 ## Setup
 
-```bash
-git clone https://github.com/XXJanusXX/BioTrace-AI.git
-cd BioTrace-AI
-python -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
-python -m pip install -e ".[dev,app]"
-```
+    git clone https://github.com/XXJanusXX/BioTrace-AI.git
+    cd BioTrace-AI
+    python -m venv .venv
+    source .venv/bin/activate
+    python -m pip install --upgrade pip
+    python -m pip install -e ".[dev,app,science]"
 
-Install the optional scientific dependencies when beginning molecular modelling:
+RDKit and scikit-learn are required for the molecular demonstrator. The optional
+science extra installs both. The application can be inspected without running
+the scientific workflow if those dependencies are unavailable.
 
-```bash
-python -m pip install -e ".[science]"
-```
+## Run the application
+
+    streamlit run frontend/Home.py
 
 ## Quality checks
 
-```bash
-ruff check .
-ruff format --check .
-pytest --cov=biotrace --cov-report=term-missing
-```
+    ruff check .
+    ruff format --check .
+    pytest --cov=biotrace --cov-report=term-missing
 
-## Streamlit local run
-
-```bash
-streamlit run frontend/Home.py
-```
-
-Do not add credentials to source control. Use environment variables or the hosting provider's secret-management facility.
+Do not add credentials to source control. Use environment variables or the hosting
+provider's secret-management facility.

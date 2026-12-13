@@ -12,9 +12,7 @@ def sample_csv(rows: int = 20) -> bytes:
 
 
 def test_inspect_csv_reports_binary_dataset() -> None:
-    report = inspect_csv(
-        sample_csv(), smiles_column="canonical_smiles", target_column="activity"
-    )
+    report = inspect_csv(sample_csv(), smiles_column="canonical_smiles", target_column="activity")
     assert report.row_count == 20
     assert report.target_classes == {"active": 10, "inactive": 10}
     assert report.valid_for_binary_classification
@@ -39,9 +37,7 @@ def test_read_records_preserves_source_values() -> None:
 
 def test_headers_are_trimmed_consistently() -> None:
     content = b" smiles , activity \nCCO,active\nCCC,inactive\n"
-    report = inspect_csv(
-        content, smiles_column="smiles", target_column="activity", minimum_rows=2
-    )
+    report = inspect_csv(content, smiles_column="smiles", target_column="activity", minimum_rows=2)
     assert report.columns == ("smiles", "activity")
     assert read_records(content)[0]["smiles"] == "CCO"
 

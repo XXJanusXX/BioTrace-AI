@@ -2,9 +2,7 @@ from biotrace.provenance.manifest import canonical_json_sha256, new_manifest
 
 
 def test_canonical_hash_is_order_independent() -> None:
-    assert canonical_json_sha256({"a": 1, "b": 2}) == canonical_json_sha256(
-        {"b": 2, "a": 1}
-    )
+    assert canonical_json_sha256({"a": 1, "b": 2}) == canonical_json_sha256({"b": 2, "a": 1})
 
 
 def test_new_manifest_contains_traceability_fields() -> None:

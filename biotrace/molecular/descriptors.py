@@ -4,8 +4,13 @@ from __future__ import annotations
 from typing import Any
 
 DESCRIPTOR_NAMES = (
-    "MolWt", "MolLogP", "TPSA", "NumHDonors", "NumHAcceptors",
-    "NumRotatableBonds", "RingCount",
+    "MolWt",
+    "MolLogP",
+    "TPSA",
+    "NumHDonors",
+    "NumHAcceptors",
+    "NumRotatableBonds",
+    "RingCount",
 )
 
 
@@ -26,15 +31,17 @@ def describe_smiles(smiles_values: list[str]) -> tuple[list[list[float]], list[s
         molecule = Chem.MolFromSmiles(smiles)
         if molecule is None:
             raise ValueError(f"Invalid SMILES at data row {index}: {smiles!r}")
-        descriptor_rows.append([
-            float(Descriptors.MolWt(molecule)),
-            float(Descriptors.MolLogP(molecule)),
-            float(rdMolDescriptors.CalcTPSA(molecule)),
-            float(Lipinski.NumHDonors(molecule)),
-            float(Lipinski.NumHAcceptors(molecule)),
-            float(rdMolDescriptors.CalcNumRotatableBonds(molecule)),
-            float(rdMolDescriptors.CalcRingCount(molecule)),
-        ])
+        descriptor_rows.append(
+            [
+                float(Descriptors.MolWt(molecule)),
+                float(Descriptors.MolLogP(molecule)),
+                float(rdMolDescriptors.CalcTPSA(molecule)),
+                float(Lipinski.NumHDonors(molecule)),
+                float(Lipinski.NumHAcceptors(molecule)),
+                float(rdMolDescriptors.CalcNumRotatableBonds(molecule)),
+                float(rdMolDescriptors.CalcRingCount(molecule)),
+            ]
+        )
         scaffold = MurckoScaffold.GetScaffoldForMol(molecule)
         scaffold_smiles = Chem.MolToSmiles(scaffold, canonical=True)
         scaffolds.append(scaffold_smiles or f"acyclic:{Chem.MolToSmiles(molecule)}")

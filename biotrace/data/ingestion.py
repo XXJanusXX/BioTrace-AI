@@ -1,4 +1,5 @@
 """Safe CSV inspection for molecular bioactivity workflows."""
+
 from __future__ import annotations
 
 import csv

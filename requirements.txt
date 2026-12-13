@@ -1,5 +1,2 @@
-# Minimal application and development dependencies.
-# Install optional scientific dependencies separately when needed:
-#   pip install -e ".[dev,app]"
-#   pip install -e ".[science]"
--e .[dev,app]
+# Install the complete local MVP, including optional scientific dependencies.
+-e .[dev,app,science]

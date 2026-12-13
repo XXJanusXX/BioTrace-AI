@@ -8,9 +8,9 @@ from typing import Any
 
 def canonical_json_sha256(payload: dict[str, Any]) -> str:
     """Return a deterministic SHA-256 digest for a JSON-compatible mapping."""
-    encoded = json.dumps(
-        payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False
-    ).encode("utf-8")
+    encoded = json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode(
+        "utf-8"
+    )
     return sha256(encoded).hexdigest()
 
 

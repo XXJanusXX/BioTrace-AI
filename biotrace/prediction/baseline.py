@@ -17,6 +17,13 @@ def evaluate_binary_baseline(
         raise ValueError("Descriptors, scaffold groups, and labels must have equal lengths.")
     if len(labels) < 20 or len(set(labels)) != 2:
         raise ValueError("At least 20 observations and exactly two target classes are required.")
+    if len(set(scaffolds)) < 2:
+        raise ValueError(
+            "At least two distinct scaffold groups are required for a group-held-out split. "
+            "A dataset containing only acyclic molecules has one shared ACYCLIC group; "
+            "use a separately justified grouping strategy rather than splitting those "
+            "molecules independently."
+        )
     try:
         from sklearn.ensemble import RandomForestClassifier
         from sklearn.metrics import (
@@ -55,7 +62,9 @@ def evaluate_binary_baseline(
     return {
         "model": "RandomForestClassifier",
         "descriptor_engine": "RDKit",
-        "split_strategy": "Bemis-Murcko scaffold-group holdout",
+        "split_strategy": (
+            "Bemis-Murcko scaffold-group holdout; all empty scaffolds share ACYCLIC"
+        ),
         "random_seed": random_seed,
         "train_rows": len(train_idx),
         "test_rows": len(test_idx),

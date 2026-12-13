@@ -1,8 +1,4 @@
-"""Minimal, typed experiment manifest.
-
-This schema is an initial scaffold. It will be refined after the literature review
-and experimental protocol have been assessed.
-"""
+"""Typed experiment manifest and integrity helpers."""
 
 import json
 from datetime import UTC, datetime
@@ -12,13 +8,33 @@ from typing import Any
 
 def canonical_json_sha256(payload: dict[str, Any]) -> str:
     """Return a deterministic SHA-256 digest for a JSON-compatible mapping."""
-    encoded = json.dumps(
-        payload,
-        sort_keys=True,
-        separators=(",", ":"),
-        ensure_ascii=False,
-    ).encode("utf-8")
+    encoded = json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode(
+        "utf-8"
+    )
     return sha256(encoded).hexdigest()
+
+
+def bytes_sha256(content: bytes) -> str:
+    """Return the SHA-256 digest of an exact byte sequence."""
+    return sha256(content).hexdigest()
+
+
+def seal_manifest(manifest: dict[str, Any]) -> dict[str, Any]:
+    """Recalculate the manifest digest after all fields have been populated."""
+    sealed = dict(manifest)
+    sealed.pop("manifest_sha256", None)
+    sealed["manifest_sha256"] = canonical_json_sha256(sealed)
+    return sealed
+
+
+def verify_manifest(manifest: dict[str, Any]) -> bool:
+    """Verify that the manifest has not changed since it was sealed."""
+    expected = manifest.get("manifest_sha256")
+    if not isinstance(expected, str):
+        return False
+    candidate = dict(manifest)
+    candidate.pop("manifest_sha256", None)
+    return expected == canonical_json_sha256(candidate)
 
 
 def new_manifest(
@@ -34,7 +50,7 @@ def new_manifest(
 ) -> dict[str, Any]:
     """Create a basic experiment record; values must be populated from actual runs."""
     manifest: dict[str, Any] = {
-        "schema_version": "0.1.0",
+        "schema_version": "0.2.0",
         "experiment_id": experiment_id,
         "created_at_utc": datetime.now(UTC).isoformat(),
         "code_revision": code_revision,
@@ -47,5 +63,4 @@ def new_manifest(
         "evidence_references": [],
         "status": "created",
     }
-    manifest["manifest_sha256"] = canonical_json_sha256(manifest)
-    return manifest
+    return seal_manifest(manifest)

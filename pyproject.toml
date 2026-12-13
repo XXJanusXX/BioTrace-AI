@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68", "wheel"]
+requires = ["setuptools>=84.1.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "A research framework for accessible, reproducible, evidence-aware AI-driven life-sciences discovery."
 readme = "README.md"
 requires-python = ">=3.11"
-license = { text = "License to be selected" }
+license = "LicenseRef-Proprietary"
 authors = [{ name = "BioTrace-AI Research Project" }]
 dependencies = []
 

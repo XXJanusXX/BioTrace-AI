@@ -1,12 +1,16 @@
-# Research integrity and reporting
+# Research integrity and product reporting
 
-- Label all outputs as computational predictions unless supported by experimental measurements.
-- Preserve source assay identifiers, measurement types, units, and qualifiers.
-- Report data curation and exclusion rules.
+- Label computational outputs as predictions unless supported by experimental measurements.
+- Preserve source assay identifiers, measurement types, units, qualifiers, and context where available.
+- Report data curation, exclusions, duplicates, and transformation rules.
 - Use leakage-resistant evaluation and document split construction.
-- Report uncertainty and calibration limitations.
-- Preserve failed and negative outcomes.
-- Cite original data sources and respect their licences and terms.
-- Record code, data, model, and environment versions.
+- Report uncertainty and calibration limitations; do not present raw model confidence as calibrated uncertainty.
+- Preserve failed, negative, discordant, and excluded outcomes with reasons.
+- Cite original data sources and respect dataset, model, structure, publication, and software licences.
+- Record code, data, model, configuration, and environment versions.
 - Do not claim clinical utility, wet-lab validation, or generalisation beyond the evaluated scope.
-- Distinguish engineering integration from methodological or scientific novelty.
+- Do not claim improved accessibility, usability, or reproducibility before appropriate evaluation.
+- Distinguish developer testing, technical reproducibility, independent reproducibility, and human-participant usability evaluation.
+- Distinguish product integration from methodological and scientific novelty.
+- Obtain appropriate ethics approval and informed consent before human-participant studies.
+- Do not place participant-identifying or sensitive data in public repository artefacts.

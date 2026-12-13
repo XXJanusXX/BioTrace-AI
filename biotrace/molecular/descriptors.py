@@ -59,7 +59,6 @@ def descriptor_metadata() -> dict[str, Any]:
         "engine": "RDKit",
         "descriptor_names": list(DESCRIPTOR_NAMES),
         "scaffold_grouping_policy": (
-            "Bemis-Murcko scaffolds; all molecules with an empty scaffold "
-            "share the ACYCLIC group."
+            "Bemis-Murcko scaffolds; all molecules with an empty scaffold share the ACYCLIC group."
         ),
     }

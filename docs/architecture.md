@@ -2,60 +2,59 @@
 
 ## Architecture objective
 
-Separate the researcher-facing digital experience from scientific computation, evidence handling, and execution provenance. The MVP should remain simple enough to demonstrate locally while retaining clean boundaries for later extension.
+Separate the researcher-facing digital experience from scientific computation, evidence handling, and execution provenance. The MVP remains local-first while retaining clean boundaries for later extension.
 
-## Logical architecture
+## Implemented P0 components
 
 1. **Streamlit researcher interface**
-   - Workspace creation and configuration.
-   - Data upload and inspection.
-   - Guided workflow controls.
-   - Results, warnings, provenance, and exports.
+   - CSV upload and column selection.
+   - Dataset inspection and validation feedback.
+   - Guided baseline execution and results presentation.
+   - JSON report and Evidence Passport downloads.
 
-2. **Application/use-case layer**
-   - Validates user selections.
-   - Coordinates workflow execution.
-   - Produces structured run results and errors.
-   - Keeps UI concerns out of scientific modules.
+2. **Dataset ingestion (biotrace/data/)**
+   - UTF-8 CSV parsing.
+   - Header validation, missing-value checks, exact duplicate-SMILES checks and binary-label distribution.
+   - Original uploaded bytes are hashed; source rows are not silently rewritten.
 
-3. **Scientific package (`biotrace/`)**
-   - Molecular input validation and standardisation.
-   - Baseline prediction.
-   - Uncertainty/calibration utilities when implemented and validated.
-   - Evidence representation and context inspection.
-   - Provenance manifest creation and verification.
+3. **Molecular processing (biotrace/molecular/)**
+   - RDKit molecular parsing.
+   - Fixed physicochemical descriptor set.
+   - Bemis-Murcko scaffold grouping.
 
-4. **Data/evidence adapters**
-   - Local tabular upload first.
-   - Public data adapters such as ChEMBL only after source-specific schema, rate-limit, and licence review.
-   - Preserve source identifiers, retrieval date, assay metadata, endpoint, units, qualifiers, and original values where available.
+4. **Baseline prediction (biotrace/prediction/)**
+   - Random Forest binary classifier.
+   - Scaffold-grouped holdout split.
+   - Accuracy, macro precision, macro recall and macro F1.
+   - Explicit limitations included in exported results.
 
-5. **Provenance and export**
-   - Machine-readable execution manifest.
-   - Input and output hashes.
-   - Code revision and software environment.
-   - Configuration and timestamps.
-   - Human-readable Evidence Passport.
+5. **Provenance (biotrace/provenance/)**
+   - Canonical JSON SHA-256 digest.
+   - Input and report-output hashes.
+   - Run identifier, code revision field, parameters, Python/platform environment, metrics and split metadata.
+   - Manifest integrity verification.
 
-6. **Optional service and persistence layer**
-   - FastAPI and PostgreSQL are candidates, not MVP prerequisites.
-   - Add only when local workflow and deployment requirements justify them.
+## Not yet implemented
+
+- Assay-context-aware evidence reconciliation.
+- Public ChEMBL/BindingDB data adapters.
+- Calibrated uncertainty and applicability-domain assessment.
+- Persistent workspace/run history.
+- Independent usability evaluation.
+- Prospective or wet-lab validation.
+- API service, remote execution or production deployment.
 
 ## Execution flow
 
-`Researcher → Workspace → Data validation → Workflow configuration → Scientific execution → Results/uncertainty/evidence → Provenance manifest → Export`
+Researcher → CSV upload → Data inspection → RDKit descriptors → Scaffold-grouped baseline → Results → Evidence Passport
 
 ## Architectural constraints
 
-- Scientific functions must be independently testable.
-- UI code must not contain modelling logic.
-- Raw input data should not be silently modified.
-- Every transformation should be explicit and versioned.
-- Missing assay context must be represented as missing, not inferred.
-- Prediction outputs and observed experimental data must remain distinct.
-- Long-running work should not block web request handlers if/when an API is introduced.
+- Scientific functions are independently testable.
+- UI code orchestrates but does not implement molecular modelling.
+- Raw input bytes are hashed and not silently modified.
+- Missing assay context is represented as missing, not inferred.
+- Prediction outputs and observed experimental data remain distinct.
+- A manifest digest detects content changes; it is not a digital signature or proof of trusted origin.
+- One scaffold split is not a substitute for repeated, temporal, external or prospective validation.
 - Credentials must be stored outside source control.
-
-## Current implementation status
-
-The repository currently contains a minimal Streamlit entry point, Python package scaffold, and a provenance-manifest prototype. The complete workflow above is the target architecture, not a claim that every component has been implemented.

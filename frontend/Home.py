@@ -2,11 +2,14 @@
 
 from __future__ import annotations
 
+import csv
+import io
 import json
 import os
 import platform
 import sys
 import uuid
+from importlib.metadata import PackageNotFoundError, version
 
 import streamlit as st
 
@@ -14,6 +17,15 @@ from biotrace.data.ingestion import inspect_csv, read_records
 from biotrace.molecular.descriptors import describe_smiles, descriptor_metadata
 from biotrace.prediction.baseline import evaluate_binary_baseline
 from biotrace.provenance.manifest import bytes_sha256, new_manifest, seal_manifest
+
+
+def installed_version(distribution: str) -> str:
+    """Return an installed package version without inventing missing values."""
+    try:
+        return version(distribution)
+    except PackageNotFoundError:
+        return "not-installed"
+
 
 st.set_page_config(
     page_title="BioTrace-AI | Research Workspace",
@@ -53,21 +65,19 @@ if uploaded is None:
         """
     )
     st.warning(
-        "RDKit and scikit-learn are optional scientific dependencies. Install "
+        "RDKit and scikit-learn are required for the scientific workflow. Install "
         "them with: python -m pip install -e '.[science]'"
     )
     st.stop()
 
 content = uploaded.getvalue()
 try:
-    # Read header through the standard-library parser; do not mutate source rows.
-    import csv
-    import io
-
     reader = csv.DictReader(io.StringIO(content.decode("utf-8-sig")))
-    columns = list(reader.fieldnames or [])
-    if not columns:
-        raise ValueError("CSV must contain a header row.")
+    columns = [name.strip() if name else "" for name in (reader.fieldnames or [])]
+    if not columns or any(not name for name in columns):
+        raise ValueError("CSV must contain a header row with non-empty column names.")
+    if len(set(columns)) != len(columns):
+        raise ValueError("CSV contains duplicate column names after whitespace trimming.")
 except (UnicodeDecodeError, csv.Error, ValueError) as exc:
     st.error(f"Unable to read the uploaded CSV: {exc}")
     st.stop()
@@ -132,6 +142,19 @@ if run_clicked:
 
         input_hash = bytes_sha256(content)
         run_id = str(uuid.uuid4())
+        source_context_columns = [
+            column
+            for column in inspection.columns
+            if column.lower() in {
+                "source_id", "assay_id", "assay_type", "endpoint", "units",
+                "target_id", "organism", "publication_id", "document_id",
+            }
+        ]
+        package_versions = {
+            "rdkit": installed_version("rdkit"),
+            "scikit-learn": installed_version("scikit-learn"),
+            "streamlit": installed_version("streamlit"),
+        }
         report = {
             "project": "BioTrace-AI",
             "experiment_id": run_id,
@@ -142,6 +165,7 @@ if run_clicked:
                 "smiles_column": smiles_column,
                 "target_column": target_column,
                 "target_distribution": inspection.target_classes,
+                "source_context_columns_present": source_context_columns,
             },
             "descriptor_specification": descriptor_metadata(),
             "evaluation": result,
@@ -158,7 +182,7 @@ if run_clicked:
             dataset_id=uploaded.name,
             dataset_version=input_hash,
             model_id=result["model"],
-            model_version="scikit-learn runtime version recorded in environment",
+            model_version=package_versions["scikit-learn"],
             parameters={
                 "smiles_column": smiles_column,
                 "target_column": target_column,
@@ -176,6 +200,7 @@ if run_clicked:
                 "environment": {
                     "python": sys.version,
                     "platform": platform.platform(),
+                    "packages": package_versions,
                 },
                 "metrics": result["metrics"],
                 "evaluation": {
@@ -184,14 +209,12 @@ if run_clicked:
                     "train_scaffolds": result["train_scaffolds"],
                     "test_scaffolds": result["test_scaffolds"],
                 },
+                "source_context_columns_present": source_context_columns,
                 "limitations": result["limitations"],
             }
         )
         manifest = seal_manifest(manifest)
-        passport = {
-            "report": report,
-            "provenance_manifest": manifest,
-        }
+        passport = {"report": report, "provenance_manifest": manifest}
         passport_bytes = json.dumps(passport, indent=2, sort_keys=True).encode("utf-8")
 
         st.subheader("Baseline evaluation")

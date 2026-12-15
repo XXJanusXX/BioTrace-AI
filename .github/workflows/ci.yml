@@ -22,10 +22,13 @@ jobs:
           python-version: "3.11"
           cache: pip
 
-      - name: Install development dependencies
+      - name: Install application and development dependencies
         run: |
           python -m pip install --upgrade pip
-          python -m pip install -e ".[dev,science]"
+          python -m pip install -e ".[dev,app,science]"
+
+      - name: Verify Streamlit application starts
+        run: python -m pytest tests/test_app_smoke.py -q
 
       - name: Ruff lint
         run: ruff check .
@@ -33,5 +36,5 @@ jobs:
       - name: Ruff format check
         run: ruff format --check .
 
-      - name: Run tests
+      - name: Run complete test suite
         run: pytest --cov=biotrace --cov-report=term-missing

@@ -66,7 +66,7 @@ if uploaded is None:
     )
     st.warning(
         "RDKit and scikit-learn are required for the scientific workflow. Install "
-        "them with: python -m pip install -e '.[science]'"
+        "them with: python -m pip install -e '.[app,science]'"
     )
     st.stop()
 

@@ -15,13 +15,22 @@
     python -m pip install --upgrade pip
     python -m pip install -e ".[dev,app,science]"
 
-RDKit and scikit-learn are required for the molecular demonstrator. The optional
-science extra installs both. The application can be inspected without running
-the scientific workflow if those dependencies are unavailable.
+For a runtime-only installation, use:
+
+    python -m pip install -e ".[app,science]"
+
+The `app` extra installs Streamlit and the application dependencies. The `science`
+extra installs RDKit and scikit-learn for molecular processing and model evaluation.
+The `dev` extra installs pytest, coverage, Ruff and mypy. CI installs all three extras
+so it validates both the scientific modules and the actual application runtime.
 
 ## Run the application
 
     streamlit run frontend/Home.py
+
+The Evidence Passport verifier is available from the Streamlit page navigation after
+starting the application. It verifies the manifest digest and report digest; if the
+original source CSV is supplied, it also verifies the input-file digest.
 
 ## Quality checks
 

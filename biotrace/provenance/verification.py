@@ -24,8 +24,14 @@ def verify_passport(
         "input_integrity": None,
         "checks": [],
         "limitations": [
-            "SHA-256 digests detect accidental or unauthorised content changes but do not prove who created the passport.",
-            "Digest verification does not establish scientific validity, assay comparability, or model generalisation.",
+            (
+                "SHA-256 digests detect accidental or unauthorised content changes "
+                "but do not prove who created the passport."
+            ),
+            (
+                "Digest verification does not establish scientific validity, assay "
+                "comparability, or model generalisation."
+            ),
         ],
     }
     try:
@@ -73,7 +79,9 @@ def verify_passport(
         if not result["input_integrity"]:
             result["checks"].append("Uploaded source CSV does not match the recorded input digest.")
     elif input_hashes_agree:
-        result["checks"].append("Input digest is internally consistent; source CSV not supplied for verification.")
+        result["checks"].append(
+            "Input digest is internally consistent; source CSV not supplied for verification."
+        )
     else:
         result["input_integrity"] = False
         result["checks"].append("Report and manifest input digests are missing or inconsistent.")

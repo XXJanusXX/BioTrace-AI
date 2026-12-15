@@ -8,9 +8,7 @@ from typing import Any
 from biotrace.provenance.manifest import bytes_sha256, verify_manifest
 
 
-def verify_passport(
-    passport_bytes: bytes, *, source_bytes: bytes | None = None
-) -> dict[str, Any]:
+def verify_passport(passport_bytes: bytes, *, source_bytes: bytes | None = None) -> dict[str, Any]:
     """Verify passport structure, manifest integrity, report integrity and optional input.
 
     A successful digest check establishes internal consistency only. It does not
@@ -58,8 +56,7 @@ def verify_passport(
     report_bytes = json.dumps(report, indent=2, sort_keys=True).encode("utf-8")
     expected_report_hash = manifest.get("output_sha256")
     result["report_integrity"] = (
-        isinstance(expected_report_hash, str)
-        and bytes_sha256(report_bytes) == expected_report_hash
+        isinstance(expected_report_hash, str) and bytes_sha256(report_bytes) == expected_report_hash
     )
     if not result["report_integrity"]:
         result["checks"].append("Report digest is missing or does not match the exported report.")

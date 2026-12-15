@@ -1,2 +1,2 @@
-# Install the complete local MVP, including optional scientific dependencies.
--e .[dev,app,science]
+# Runtime dependencies for the Streamlit molecular research workspace.
+-e .[app,science]

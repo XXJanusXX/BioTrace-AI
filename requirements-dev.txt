@@ -1,0 +1,2 @@
+# Full local development and CI environment.
+-e .[dev,app,science]

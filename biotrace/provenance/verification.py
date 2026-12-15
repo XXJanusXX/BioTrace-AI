@@ -16,6 +16,7 @@ def verify_passport(passport_bytes: bytes, *, source_bytes: bytes | None = None)
     """
     result: dict[str, Any] = {
         "valid_json": False,
+        "overall_integrity": False,
         "valid_structure": False,
         "manifest_integrity": False,
         "report_integrity": False,
